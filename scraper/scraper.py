@@ -10,7 +10,6 @@ import json
 from classes.course import (Course, splitHeaderTable)
 from classes.coursesPage import (Chunk, CoursesPage)
 from classes.sessionData import SessionData
-from classes.loadingBar import printProgressBar
 from classes.toJSON import formatCourses
 
 URL = sys.argv[1] # eg 'http://timetabling.anu.edu.au/sws2022/'
@@ -47,7 +46,7 @@ body = coursesPage.getBody(SESSION_INDEX)
 body = [(k, v) for k, v in body.items()]
 
 courses = []
-printProgressBar(0, courseCount)
+print("Converting locations to coordinates...")
 
 # API to convert locationID (eg http://www.anu.edu.au/maps#show=11414) to coordinates
 # Category ID can be extracted from the UI's checkbox labels
@@ -76,7 +75,6 @@ with open('geodata.json') as f:
             print("Request error!")
             exit(1)
         courses = courses + new
-        printProgressBar(len(courses), courseCount)
 
 formatCourses(courses)
 print(f"Scraping complete, scraped {len(courses)} courses in total, time elapsed: { time.time() - start_time}s")
