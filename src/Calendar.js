@@ -55,12 +55,12 @@ const formatEventContent = (setSpecifiedOccurrences, setHiddenEvents, { event, v
   </>
 }
 
-const weekNumberCalculation = date => {
-  const startDate = getStartOfSession()
-  const start = startDate ? DateTime.fromJSDate(startDate).weekNumber : 0
-  const end = DateTime.fromJSDate(date).plus({ days: 1 }).weekNumber // Add 1 to convert FullCalendar (Sun-Sat) to Luxon/ISO (Mon-Sun)
-  return end - start + 1 // 0 weeks after start is week 1
-}
+// const weekNumberCalculation = date => {
+//   const startDate = getStartOfSession()
+//   const start = startDate ? DateTime.fromJSDate(startDate).weekNumber : 0
+//   const end = DateTime.fromJSDate(date).plus({ days: 1 }).weekNumber // Add 1 to convert FullCalendar (Sun-Sat) to Luxon/ISO (Mon-Sun)
+//   return end - start + 1 // 0 weeks after start is week 1
+// }
 
 export const getEvents = (timetableData, selectedModules, session, year, specifiedOccurrences, hiddenEvents) => {
   // Ensure we have data
@@ -287,7 +287,7 @@ export default function Calendar({ timetableData, selectedModules, session, year
 
     // Week 1 = start of semester
     weekNumbers
-    weekNumberCalculation={weekNumberCalculation}
+    // weekNumberCalculation={weekNumberCalculation}
     weekText='Week'
     firstDay={weekStart}
 
