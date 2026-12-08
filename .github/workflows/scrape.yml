@@ -2,8 +2,11 @@ name: Scrape
 
 on:
   workflow_dispatch:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, labeled]
+    paths:
+      - scraper/**
+      - .github/workflows/scrape.yml
   schedule:
     - cron: "0 0 * * *" # daily
 
@@ -11,7 +14,7 @@ jobs:
   scrape:
     # is not a PR, or PR has 'ci/test-scraper' label
     if: >-
-      github.event_name != 'pull_request_target' ||
+      github.event_name != 'pull_request' ||
       contains(github.event.pull_request.labels.*.name, 'ci/test-scraper')
 
     runs-on: ubuntu-latest
@@ -27,8 +30,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event_name != 'pull_request_target' && github.ref || format('refs/pull/{0}/merge',github.event.number) }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -50,7 +51,9 @@ jobs:
         # eg http://timetabling.anu.edu.au/sws2022/ 1 S1
         run: python3 ./scraper.py $TIMETABLE_PREFIX$YEAR/ $SESSION
 
+      # Returns with failure if data has changed
       - name: Compare existing and new data
+        if: github.event_name != 'pull_request'
         id: compare
         continue-on-error: true
         working-directory: scraper
@@ -62,15 +65,13 @@ jobs:
         run: cmp timetable.json ../public/timetable_data/${YEAR}/${SESSION#* }.json
 
       - name: Commit to repo if data has changed
-        # If data has changed and wasn't triggered by a PR
-        if: ${{ steps.compare.outcome == 'failure' && github.event_name != 'pull_request_target' }}
+        # If data has changed
+        if: ${{ github.event_name != 'pull_request' && steps.compare.outcome == 'failure' }}
         env:
           YEAR: ${{ matrix.year }}
           SESSION: ${{ matrix.session }}
           GH_USER: pl4nty
           GH_PAT: ${{ secrets.GH_PAT }}
-        # inline bash string manipulation to get string after first space
-        # gets the session string (S1),  eg timetable_2022_S1.json
         run: |
           git config user.name github-actions
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
