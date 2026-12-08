@@ -2,7 +2,6 @@ name: PR cleanup
 
 on:
   pull_request_target:
-    paths-ignore: [scraper/**]
     types: [closed]
 
 jobs:
