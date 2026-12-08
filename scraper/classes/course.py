@@ -25,8 +25,8 @@ def splitHeaderTable(res, geodata):
 
 class Course:
     def __init__(self, header, table, geodata):
-        self.title = re.sub("_\([0-9]+\)", '', header.find("h3").string.split(' (Class:')[0])
-        self.id = re.sub("_\([0-9]+\)", '', header.find("a").string)
+        self.title = re.sub(r"_\([0-9]+\)", '', header.find("h3").string.split(' (Class:')[0])
+        self.id = re.sub(r"_\([0-9]+\)", '', header.find("a").string)
         self.link = header.find("a")['href']
         self.dates = header.find(
             'h3', class_="date-info-display").string.strip()
@@ -51,14 +51,14 @@ class Course:
 class Lesson:
     def __init__(self, row, geodata):
         cells = row.find_all("td")
-        self.name = re.sub("_\([0-9]+\)", '', cells[0].a.next.strip())
+        self.name = re.sub(r"_\([0-9]+\)", '', cells[0].a.next.strip())
 
         self.day = dayToNum(cells[1].string)
         self.start = cells[2].string
         self.finish = cells[3].string
         self.weeks = cells[5].a.string.strip()
 
-        activity = re.search('-([A-Za-z]|[^\/\W])+', self.name)
+        activity = re.search(r'-([A-Za-z]|[^\/\W])+', self.name)
         if activity:
             self.activity = activity.group(0)[1:]  # remove leading dash
         else:
