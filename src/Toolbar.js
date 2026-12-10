@@ -119,5 +119,5 @@ export default function Toolbar({ API,
   </InputGroup >
 }
 
-const loadingMessage = () => 'Loading courses...';
+const loadingMessage = () => 'No courses found';
 const noOptionsMessage = () => 'No matching courses found';
