@@ -27,7 +27,7 @@
     "react-timezone-select": "4.1.0",
     "react-virtuoso": "4.18.24",
     "rrule": "2.8.1",
-    "sass": "1.108.2"
+    "sass": "1.109.0"
   },
   "scripts": {
     "start": "cross-env BROWSER=none react-scripts start",
