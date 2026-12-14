@@ -18,6 +18,7 @@ It replaces the *old* unofficial timetable at [anutimetable.com](https://anutime
 >
 > Moving to using [MyTimetable Web Publisher](https://www.anu.edu.au/students/program-administration/timetabling/01-access-and-support-for-mytimetable)
 > as the datasource is currently not feasible, as there is no way to access it without authentication.
+> See [#970](https://github.com/pl4nty/anutimetable/issues/970).
 
 ## Development
 
