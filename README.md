@@ -6,22 +6,20 @@
 
 ## About
 
-This is an unofficial alternative timetable viewer for the Australian National University built by members of the
-[ANU Computer Science Students' Association](https://cssa.club/). It's available [here](https://timetable.cssa.club/).
-It serves as an up-to-date (automatically updated each day), fast, easy to use alternative to the
-[(old) official timetable](http://timetabling.anu.edu.au/sws2025/). It replaces the *old* unofficial timetable
-[here](https://anutimetable.com/) which has not been updated since 2021.
-
-## Development
+This is an unofficial timetable viewer for the Australian National University built by members of the
+[ANU Computer Science Students' Association](https://cs.club.anu.edu.au/). It's available at [timetable.cssa.club](https://timetable.cssa.club/).
+It is updated each day, and serves as an unauthenticated and easy to use alternative to MyTimetable.
+It replaces the *old* unofficial timetable at [anutimetable.com](https://anutimetable.com/) which has not been updated since 2021.
 
 > [!IMPORTANT]
-> The source of the course data is currently the [old timetable
-> (timetabling.anu.edu.au)](https://timetabling.anu.edu.au/sws2025/), so there will be differences between this
-> timetable and [MyTimetable](https://mytimetable.anu.edu.au/odd/timetable/). Particularly, some courses are, for
-> whatever reason, not added there, and there is currently nothing we can do to add them to this timetable.
+> The source of the course data is the [legacy timetable (timetabling.anu.edu.au)](https://timetabling.anu.edu.au/sws2027/),
+> so there will be differences between this timetable and MyTimetable.
+> Particularly, some courses are, for whatever reason, not added there, and there is currently nothing we can do to add them to this timetable.
 >
-> We will be switching to new APIs with a planned rewrite, so this issue should be eventually resolved. In the meantime,
-> if in doubt, refer to MyTimetable.
+> Moving to using [MyTimetable Web Publisher](https://www.anu.edu.au/students/program-administration/timetabling/01-access-and-support-for-mytimetable)
+> as the datasource is currently not feasible, as there is no way to access it without authentication.
+
+## Development
 
 **Components:**
 
@@ -43,8 +41,6 @@ It serves as an up-to-date (automatically updated each day), fast, easy to use a
 **Future directions:**
 
 * Move away from Azure functions (to client side logic and GitHub Actions where possible)
-* The [Class Allocation Project](https://services.anu.edu.au/planning-governance/current-projects/class-allocation-project) team intend to roll out a new timetabling experience ~~in semester 2 2022 or 2023~~ eventually. Once this transition is complete this project will be archived or rewritten as the Python scraper will be obsolete.
-  * See [Web Publisher](https://www.anu.edu.au/students/program-administration/timetabling/01-access-and-support-for-mytimetable)
 
 **Contributing:**
 
