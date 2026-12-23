@@ -1,4 +1,4 @@
-import { Nav, Navbar, NavDropdown } from 'react-bootstrap'
+import { Nav, Navbar, NavDropdown, Alert } from 'react-bootstrap'
 import Toolbar from './Toolbar'
 
 import { useMemo } from 'react'
@@ -21,7 +21,12 @@ const Header = ({ API, sessions, year, setYear, session, modules, selectedModule
   const years = useMemo(() => Object.keys(sessions).reverse(), [sessions])
   const mode = darkMode ? 'dark' : 'light'
 
-  return <Navbar variant={mode} bg={mode} expand="lg" sticky="top" className="px-3">
+  return <>
+  <Alert variant="warning">
+    The data source for this app (hosted by ANU) has been unreachable, and we cannot add 2027 courses until that is resolved.
+    See <a href="https://github.com/pl4nty/anutimetable/issues/956">this thread</a> for more information.
+  </Alert>
+  <Navbar variant={mode} bg={mode} expand="lg" sticky="top" className="px-3">
     <Navbar.Brand style={{ fontSize: '1.135rem' }} className="me-0 me-sm-2 me-lg-3">
       {/* eslint-disable-next-line react/jsx-no-target-blank */}
       <a href="https://cssa.club/" target="_blank"><img
@@ -60,6 +65,7 @@ const Header = ({ API, sessions, year, setYear, session, modules, selectedModule
       <Toolbar API={API} year={year} session={session} modules={modules} selectedModules={selectedModules} darkMode={darkMode} setSelectedModules={setSelectedModules} setIsPrintView={setIsPrintView} printViewCaptureFirstSection={printViewCaptureFirstSection} setPrintViewCaptureFirstSection={setPrintViewCaptureFirstSection} />
     </Navbar.Collapse>
   </Navbar>
+  </>
 }
 
 export default Header
