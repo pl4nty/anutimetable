@@ -29,6 +29,11 @@
     "rrule": "2.8.1",
     "sass": "2.3.0"
   },
+  "overrides": {
+    "react-scripts": {
+      "sass-loader": "^17.2.0"
+    }
+  },
   "scripts": {
     "start": "cross-env BROWSER=none react-scripts start",
     "build": "react-scripts build",
