@@ -22,6 +22,17 @@
   },
   "packageRules": [
     {
+      "matchPackageNames": [
+        "html-to-image"
+      ],
+      "matchDatasources": [
+        "npm"
+      ],
+      "schedule": [
+        "on friday"
+      ]
+    },
+    {
       "matchDepTypes": [
         "action"
       ],
